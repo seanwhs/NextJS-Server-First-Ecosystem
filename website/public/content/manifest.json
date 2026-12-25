@@ -1,0 +1,307 @@
+{
+  "generatedAt": "2026-12-25T11:43:17.218Z",
+  "title": "Next.js 16 Server-First Architecture — Learning Portal",
+  "collections": [
+    {
+      "slug": "wb-part1",
+      "title": "Introduction — How to Use This Workbook",
+      "file": "workbook/wb-part1.md",
+      "collection": "workbook",
+      "section": "Companion workbook",
+      "description": "This workbook is the hands-on counterpart to Next.js 16 Server-First Architecture. Each lab corresponds to one chapter, uses the DevFlow Events codebase (in app/ in this repository",
+      "prereqs": [
+        "[Lab 0 environment]. **Estimated time:** 45 minutes."
+      ]
+    },
+    {
+      "slug": "wb-part2",
+      "title": "Lab 5 — Server Actions: Registration End to End (Chapter 5)",
+      "file": "workbook/wb-part2.md",
+      "collection": "workbook",
+      "section": "Companion workbook",
+      "description": "Target. The registration flow working through progressive enhancement, useActionState, schema validation, capacity guard, and idempotency — verified with JavaScript disabled. Prere",
+      "prereqs": [
+        "[Lab 4]. **Estimated time:** 60 minutes."
+      ]
+    },
+    {
+      "slug": "wb-part3",
+      "title": "Architecture Worksheets",
+      "file": "workbook/wb-part3.md",
+      "collection": "workbook",
+      "section": "Companion workbook",
+      "description": "Use these worksheets during design reviews or the capstone. Each is structured so that a completed sheet is the review artifact — every field has a worked example from DevFlow Even"
+    },
+    {
+      "slug": "student-guide",
+      "title": "Student Guide — Next.js 16 Server-First Architecture Cohort",
+      "file": "guides/student-guide.md",
+      "collection": "guides",
+      "section": "Cohort guides",
+      "description": "Welcome. This guide tells you exactly how to prepare, what happens each week, how to take notes that survive contact with real code, and how to know you are on track. Keep it open"
+    },
+    {
+      "slug": "trainer-guide",
+      "title": "Trainer Guide — Next.js 16 Server-First Architecture Cohort",
+      "file": "guides/trainer-guide.md",
+      "collection": "guides",
+      "section": "Cohort guides",
+      "description": "This guide equips the trainer to run the 6-week blended cohort: run-of-show, facilitation cues, live-demo scripts, misconception remediation, and assessment. It assumes the cohort"
+    },
+    {
+      "slug": "about-author",
+      "title": "About the Author",
+      "file": "book/about-author.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Sean Wong is an Enterprise Architect, AI-Native Full-Stack Developer, and ACTA-certified Technical Trainer based in Singapore. He works at the intersection of agentic AI engineerin"
+    },
+    {
+      "slug": "ch01",
+      "title": "The Server-First Mental Model",
+      "file": "book/ch01.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Every durable technology decision begins with a question that has nothing to do with technology: where should the work happen? For most of the 2010s, the React ecosystem answered t"
+    },
+    {
+      "slug": "ch02",
+      "title": "How Next.js 16 Runs Your Code",
+      "file": "book/ch02.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Before optimizing anything, you need an accurate picture of what happens between npm run dev and a pixel on screen. This chapter walks the machinery: the bundler, the rendering spe"
+    },
+    {
+      "slug": "ch03",
+      "title": "Routing and Layouts with the App Router",
+      "file": "book/ch03.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Routing in the App Router is often taught as a folder-structure trivia quiz: [slug] means dynamic, (...) means a group, layout.tsx wraps children. The trivia is true but backwards"
+    },
+    {
+      "slug": "ch04",
+      "title": "Server Components and the Data Layer",
+      "file": "book/ch04.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "The App Router's most radical simplification is also its least glamorous: a Server Component can query your database directly. No public API on the data path, no useEffect fetch ch"
+    },
+    {
+      "slug": "ch05",
+      "title": "Mutations with Server Actions",
+      "file": "book/ch05.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Reading data is half the application; the other half changes data, and that half is where security, correctness, and user trust live. Next.js Server Actions collapse the old ceremo"
+    },
+    {
+      "slug": "ch06",
+      "title": "Caching with Cache Components",
+      "file": "book/ch06.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Caching is where Next.js teams historically lost confidence: a page that showed stale data, a cache nobody could explain, invalidation by incantation. Next.js 16 rebuilt the model"
+    },
+    {
+      "slug": "ch07",
+      "title": "Streaming, Suspense, and Partial Prerendering",
+      "file": "book/ch07.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "The last three chapters made data correct; this one makes it fast to see. Streaming is the technique of sending the parts of a page you already have, wrapping the parts you do not"
+    },
+    {
+      "slug": "ch08",
+      "title": "Client Components and State Discipline",
+      "file": "book/ch08.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Nothing in this book says \"no JavaScript.\" Registration forms, filters, drag-and-drop, charts — the browser is where interactivity lives, and React is superb at it. The discipline"
+    },
+    {
+      "slug": "ch09",
+      "title": "The Network Boundary: proxy.ts, Authentication, and Secrets",
+      "file": "book/ch09.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "Every request to DevFlow Events crosses a line where your code no longer controls the client. The user may be a developer browsing the catalog, an organizer updating an event, or a"
+    },
+    {
+      "slug": "ch10",
+      "title": "Testing, Observability, and Deployment",
+      "file": "book/ch10.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "An architecture is only real if it survives contact with CI, production traffic, and the next developer. This closing chapter makes the server-first guarantees checkable: a test su"
+    },
+    {
+      "slug": "preface",
+      "title": "Preface — How to Use This Book",
+      "file": "book/preface.md",
+      "collection": "book",
+      "section": "Main book",
+      "description": "This book teaches Next.js 16 server-first architecture the way working engineers actually learn: one real application, built end to end, with every concept introduced at the moment"
+    },
+    {
+      "slug": "part-00-introduction",
+      "title": "Part 0 — Introduction, Architecture, Roadmap, and Workspace Setup",
+      "file": "tutorials/part-00-introduction.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "Welcome to the DevFlow Events build series. Over ten parts you will construct a complete, production-shaped Next.js 16 application — a developer-events platform for Singapore's tec"
+    },
+    {
+      "slug": "part-01-scaffold",
+      "title": "Part 1 — Scaffold: Create the Project and Read the Build",
+      "file": "tutorials/part-01-scaffold.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. A fresh Next.js 16 application named devflow-events, TypeScript-first, Tailwind v4, booting under Turbopack — plus the ability to read the build output rather than star",
+      "prereqs": [
+        "part-00 workspace green"
+      ]
+    },
+    {
+      "slug": "part-02-routing",
+      "title": "Part 2 — Routing, Layouts, and Structural Resilience",
+      "file": "tutorials/part-02-routing.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. The full public route tree — home, catalog, event detail — plus the organizer console behind a proxy.ts gate, with loading.tsx, error.tsx, and not-found.tsx as first-cl",
+      "prereqs": [
+        "part-01"
+      ]
+    },
+    {
+      "slug": "part-03-data-layer",
+      "title": "Part 3 — The Data Layer: Schemas, Repository, and Direct Reads",
+      "file": "tutorials/part-03-data-layer.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. A framework-free domain layer — lib/events/ — with Zod schemas, an EventsRepo interface, a seeded MemoryRepo, a PostgresRepo, and the catalog/detail pages reading throu",
+      "prereqs": [
+        "part-02"
+      ]
+    },
+    {
+      "slug": "part-04-streaming",
+      "title": "Part 4 — Streaming, Suspense, and Honest Skeletons",
+      "file": "tutorials/part-04-streaming.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. The detail page with a fast shell and a streamed \"similar events\" slot behind a structure-mirrored skeleton — verified with curl -N and a three-frame overlay.",
+      "prereqs": [
+        "part-03"
+      ]
+    },
+    {
+      "slug": "part-05-actions",
+      "title": "Part 5 — Mutations: Server Actions, Forms, and Validation",
+      "file": "tutorials/part-05-actions.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. The registration flow end to end: a form that works without JavaScript, validated once at the schema, authorized server-side, idempotent at the repository, with inline",
+      "prereqs": [
+        "part-03"
+      ]
+    },
+    {
+      "slug": "part-06-caching",
+      "title": "Part 6 — Caching: Cache Components and the Three Surgeries",
+      "file": "tutorials/part-06-caching.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. A one-screen caching policy implemented with 'use cache', cacheLife, and cacheTag — and every mutation performing explicit, correct cache surgery (updateTag / revalidat",
+      "prereqs": [
+        "part-05"
+      ]
+    },
+    {
+      "slug": "part-07-client-discipline",
+      "title": "Part 7 — Client Discipline: Islands, URL State, and the Budget",
+      "file": "tutorials/part-07-client-discipline.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. The catalog filter bar as a URL-driven client island; a capability-justified 'use client' audit of the whole app; a CI-ready client budget check.",
+      "prereqs": [
+        "part-04, part-06"
+      ]
+    },
+    {
+      "slug": "part-08-boundary",
+      "title": "Part 8 — The Boundary: proxy.ts, Sessions, Authorization, and Secrets",
+      "file": "tutorials/part-08-boundary.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. The completed network boundary: session authentication for the organizer console, authorization inside every organizer action, the PT-5 Hidden-≠-Authorized attack demon",
+      "prereqs": [
+        "part-02, part-05"
+      ]
+    },
+    {
+      "slug": "part-09-tests-deploy",
+      "title": "Part 9 — Tests, Client Budget, and Deployment",
+      "file": "tutorials/part-09-tests-deploy.md",
+      "collection": "tutorials",
+      "section": "Tutorial series",
+      "description": "The Target. A green contract test suite, a CI-enforced client budget, the repository's own verification script passing, and two deployment runbooks — Next.js app to a Node host, le",
+      "prereqs": [
+        "all parts"
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Main book (PDF)",
+      "file": "main-book.pdf",
+      "kind": "main-book-pdf"
+    },
+    {
+      "label": "Main book (DOCX)",
+      "file": "main-book.docx",
+      "kind": "main-book-docx"
+    },
+    {
+      "label": "Companion workbook (PDF)",
+      "file": "companion-workbook.pdf",
+      "kind": "workbook-pdf"
+    },
+    {
+      "label": "Companion workbook (DOCX)",
+      "file": "companion-workbook.docx",
+      "kind": "workbook-docx"
+    },
+    {
+      "label": "Cohort slide deck (PPTX)",
+      "file": "slide-deck.pptx",
+      "kind": "deck-pptx"
+    },
+    {
+      "label": "Cohort slide deck (PDF)",
+      "file": "slide-deck.pdf",
+      "kind": "deck-pdf"
+    },
+    {
+      "label": "Trainer guide (PDF)",
+      "file": "trainer-guide.pdf",
+      "kind": "trainer-pdf"
+    },
+    {
+      "label": "Trainer guide (DOCX)",
+      "file": "trainer-guide.docx",
+      "kind": "trainer-docx"
+    },
+    {
+      "label": "Student guide (PDF)",
+      "file": "student-guide.pdf",
+      "kind": "student-pdf"
+    },
+    {
+      "label": "Student guide (DOCX)",
+      "file": "student-guide.docx",
+      "kind": "student-docx"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "docgen",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "docx": "^9.5.0",
+    "image-size": "^1.1.1"
+  }
+}

@@ -1,0 +1,9 @@
+# About the Author
+
+**Sean Wong** is an Enterprise Architect, AI-Native Full-Stack Developer, and ACTA-certified Technical Trainer based in Singapore. He works at the intersection of agentic AI engineering and cybersecurity operations, designing secure, AI-augmented systems for high-stakes environments. Through training in Singapore and regulated industries, he helps engineers and technical leaders move from experimental AI pilots to resilient production systems.
+
+Sean's teaching practice grew out of two decades of enterprise architecture work: leading platform teams through the transition from client-heavy single-page applications to server-first React architectures, designing event platforms and developer ecosystems, and running architecture reviews where the questions in this book — *where does the work happen? who owns this truth? who authorizes this effect?* — decide real roadmaps. He wrote the source essays on which this course is built ("Stop Shipping Bloat" and the Next.js-to-mobile architecture guide) for exactly those audiences: teams that needed the reasoning, not just the release notes.
+
+As a trainer certified under Singapore's ACTA (Advanced Certificate in Learning and Performance) framework, Sean designs cohorts for working adults — evening labs, real codebases, assessments that measure architectural judgment rather than API recall. This book, its Companion Workbook, the slide deck, and the trainer and student guides are the complete materials for that cohort, published as a FOSS ecosystem so other trainers can run it, adapt it, and improve it.
+
+When he is not teaching, Sean works with enterprises in regulated industries on secure agentic-AI adoption: bringing the same boundary discipline you will learn in Chapter 9 to systems where the stakes are considerably higher than a stale seat count.
