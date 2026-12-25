@@ -1,6 +1,6 @@
 import { StrictMode, useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { sandboxRepo, type SandboxResult } from './sandboxRepo';
+import { sandboxRepo, type SandboxResult, type StoredEvent } from './sandboxRepo';
 import type { Event, RegistrationRole } from '../../lib/events/schemas';
 import './styles.css';
 
@@ -29,7 +29,7 @@ function useRoute(): [Route, () => void] {
 // Pure-render data hook: reads the repo ONCE into state, then refreshes from
 // explicit change events. Never touches localStorage during render — impure
 // renders trip React 19's concurrent-recovery path (error #520).
-function useSnapshot(): { events: Event[]; counts: Record<string, number> } {
+function useSnapshot(): { events: StoredEvent[]; counts: Record<string, number> } {
   const [snap, setSnap] = useState(() => {
     const events = sandboxRepo.listPublished();
     const counts: Record<string, number> = {};
@@ -123,6 +123,7 @@ function EventDetail({ slug }: { slug: string }) {
   if (!event) return <div className="sb-card">Event not found — it may have been cancelled in this sandbox.</div>;
 
   const seatsLeft = event.capacity - event.seatsTaken;
+  const eventId = event.id;
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setPending(true);
@@ -136,7 +137,7 @@ function EventDetail({ slug }: { slug: string }) {
       setPending(false);
       return;
     }
-    const outcome = sandboxRepo.register(event.id, name.trim(), email.trim(), role);
+    const outcome = sandboxRepo.register(eventId, name.trim(), email.trim(), role);
     setResult(outcome);
     setPending(false);
     bump();
@@ -193,7 +194,7 @@ function AdminConsole() {
   function create(e: React.FormEvent) {
     e.preventDefault();
     const outcome = sandboxRepo.createEvent(form);
-    setMessage(outcome.ok ? outcome.message : outcome.message);
+    setMessage(outcome.message);
     bump();
   }
 

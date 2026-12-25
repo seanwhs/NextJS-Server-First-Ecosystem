@@ -5,6 +5,7 @@
   "description": "Client-side sandbox adapter of DevFlow Events — embedded in the learning portal (website/public/app), 100% interactive on static hosting",
   "type": "module",
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "build": "vite build",
     "dev": "vite"
   },

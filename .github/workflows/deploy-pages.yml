@@ -27,6 +27,7 @@ jobs:
           cache-dependency-path: |
             website/package-lock.json
             app/package-lock.json
+            app/sandbox/package-lock.json
 
       # Reference application: typecheck + tests + production build (Turbopack).
       # Validates the tutorial series' end state on every push.
@@ -39,6 +40,15 @@ jobs:
           npm run build
         env:
           SESSION_SECRET: ci-only-secret
+
+      # Sandbox: its own package. Builds into website/public/app, so it must
+      # run before the portal build. Shared types come from app/lib.
+      - name: Build sandbox
+        working-directory: app/sandbox
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
 
       # Portal: install, test, build with the repo-scoped base, postbuild 404 copy.
       - name: Build portal

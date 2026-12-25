@@ -6,7 +6,11 @@ import { seed } from '../../lib/events/repo/seed';
 
 const KEY = 'dfx-sandbox.v1';
 
-type Snapshot = { events: Event[]; registrations: (Registration & { eventId: string })[] };
+// The persisted (JSON) shape: dates are ISO strings, not Date objects.
+export type StoredEvent = Omit<Event, 'startsAt'> & { startsAt: string };
+type StoredRegistration = Registration & { id: string; createdAt: string };
+
+type Snapshot = { events: StoredEvent[]; registrations: StoredRegistration[] };
 
 function freshSnapshot(): Snapshot {
   // Serialize the seed so the in-memory shape matches the persisted (JSON) shape —
@@ -39,15 +43,15 @@ function save(snapshot: Snapshot) {
   }
 }
 
-export type SandboxResult = { ok: true } | { ok: false; message: string };
+export type SandboxResult = { ok: boolean; message: string };
 
 export const sandboxRepo = {
-  listPublished(): Event[] {
+  listPublished(): StoredEvent[] {
     return readSnapshot().events
       .filter((e) => e.status === 'published')
       .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
   },
-  getBySlug(slug: string): Event | null {
+  getBySlug(slug: string): StoredEvent | null {
     return readSnapshot().events.find((e) => e.slug === slug) ?? null;
   },
   register(eventId: string, attendeeName: string, email: string, role: Registration['role']): SandboxResult {
@@ -59,7 +63,7 @@ export const sandboxRepo = {
       return { ok: true, message: 'You are already registered — see you there! (sandbox: idempotent)' };
     }
     if (event.seatsTaken >= event.capacity) return { ok: false, message: 'This event just sold out.' };
-    snapshot.registrations.push({ eventId, attendeeName, email, role, id: crypto.randomUUID(), createdAt: new Date() });
+    snapshot.registrations.push({ eventId, attendeeName, email, role, id: crypto.randomUUID(), createdAt: new Date().toISOString() });
     event.seatsTaken += 1;
     save(snapshot);
     return { ok: true, message: `Registered! (sandbox mode — stored in this browser only)` };
@@ -76,7 +80,7 @@ export const sandboxRepo = {
     const snapshot = load();
     const slugBase = input.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'event';
     const slug = snapshot.events.some((e) => e.slug === slugBase) ? `${slugBase}-${Date.now().toString(36)}` : slugBase;
-    const event: Event = {
+    const event: StoredEvent = {
       id: crypto.randomUUID(),
       slug,
       title: input.title,
@@ -84,7 +88,7 @@ export const sandboxRepo = {
       category: input.category,
       city: 'Singapore',
       venue: input.venue,
-      startsAt: new Date(input.startsAt),
+      startsAt: new Date(input.startsAt).toISOString(),
       durationMinutes: 120,
       capacity: input.capacity,
       seatsTaken: 0,
